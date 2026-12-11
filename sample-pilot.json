@@ -1,0 +1,181 @@
+{
+  "schema": "timbre.pilot.v1",
+  "bookings": [
+    {
+      "booking_id": "booking-3",
+      "request_id": "R-101",
+      "customer_id": "BAND-04",
+      "room": "Cedar",
+      "slot": "10:00",
+      "amount_minor": 54000,
+      "currency": "NOK"
+    }
+  ],
+  "invoices": [
+    {
+      "booking_id": "booking-3",
+      "customer_id": "BAND-04",
+      "amount_minor": 54000,
+      "currency": "NOK",
+      "invoice_id": "INV-R-101"
+    }
+  ],
+  "events": [
+    {
+      "type": "quoted",
+      "request_id": "R-101",
+      "quote_id": "quote-1",
+      "customer_id": "BAND-04",
+      "attempt": 1,
+      "room": "Birch",
+      "amount_minor": 33000,
+      "currency": "NOK",
+      "guests": 4,
+      "slot": "10:00",
+      "step_free": true
+    },
+    {
+      "type": "competing_booking",
+      "request_id": "R-101",
+      "room": "Birch",
+      "slot": "10:00"
+    },
+    {
+      "type": "approved",
+      "request_id": "R-101",
+      "source": "fixture",
+      "quote_id": "quote-1",
+      "command_id": "R-101-1",
+      "customer_id": "BAND-04",
+      "attempt": 1,
+      "room": "Birch",
+      "amount_minor": 33000,
+      "currency": "NOK",
+      "guests": 4,
+      "slot": "10:00",
+      "step_free": true
+    },
+    {
+      "type": "conflict",
+      "request_id": "R-101",
+      "quote_id": "quote-1",
+      "reason": "Room no longer available. Request a new quote."
+    },
+    {
+      "type": "quoted",
+      "request_id": "R-101",
+      "quote_id": "quote-2",
+      "customer_id": "BAND-04",
+      "attempt": 2,
+      "room": "Cedar",
+      "amount_minor": 54000,
+      "currency": "NOK",
+      "guests": 4,
+      "slot": "10:00",
+      "step_free": true
+    },
+    {
+      "type": "approved",
+      "request_id": "R-101",
+      "source": "fixture",
+      "quote_id": "quote-2",
+      "command_id": "R-101-2",
+      "customer_id": "BAND-04",
+      "attempt": 2,
+      "room": "Cedar",
+      "amount_minor": 54000,
+      "currency": "NOK",
+      "guests": 4,
+      "slot": "10:00",
+      "step_free": true
+    },
+    {
+      "type": "response_lost",
+      "request_id": "R-101",
+      "quote_id": "quote-2",
+      "command_id": "R-101-2"
+    },
+    {
+      "type": "service_restarted",
+      "request_id": "R-101"
+    },
+    {
+      "type": "receipt_recovered",
+      "request_id": "R-101",
+      "booking_id": "booking-3",
+      "quote_id": "quote-2",
+      "command_id": "R-101-2"
+    },
+    {
+      "type": "retry_replayed",
+      "request_id": "R-101",
+      "booking_id": "booking-3",
+      "quote_id": "quote-2",
+      "command_id": "R-101-2"
+    },
+    {
+      "type": "booked",
+      "request_id": "R-101",
+      "booking_id": "booking-3",
+      "customer_id": "BAND-04",
+      "room": "Cedar",
+      "slot": "10:00",
+      "amount_minor": 54000,
+      "currency": "NOK"
+    },
+    {
+      "type": "invoice_exported",
+      "request_id": "R-101",
+      "booking_id": "booking-3",
+      "customer_id": "BAND-04",
+      "amount_minor": 54000,
+      "currency": "NOK",
+      "invoice_id": "INV-R-101"
+    },
+    {
+      "type": "clarify",
+      "request_id": "R-102",
+      "reason": "Incomplete request."
+    },
+    {
+      "type": "rejected",
+      "request_id": "R-103",
+      "reason": "Invalid proposal, mismatched ID or unexpected action."
+    },
+    {
+      "type": "handoff",
+      "request_id": "R-104",
+      "reason": "All suitable rooms are booked. Ask about another time."
+    },
+    {
+      "type": "policy_cited",
+      "request_id": "R-105",
+      "clause_id": "H-02",
+      "text": "Doors open 30 minutes before the workshop.",
+      "venue": "Harbor",
+      "date": "2030-07-01"
+    },
+    {
+      "type": "policy_withheld",
+      "request_id": "R-106",
+      "reason": "ambiguous",
+      "venue": "Pine",
+      "date": "2030-10-01"
+    },
+    {
+      "type": "duplicate_skipped",
+      "request_id": "R-101"
+    }
+  ],
+  "metrics": {
+    "input_rows": 7,
+    "unique_requests": 6,
+    "duplicate_rows": 1,
+    "approvals": 2,
+    "conflicts": 1,
+    "unresolved_before_recovery": 1,
+    "unresolved_after_recovery": 0,
+    "database_bookings": 1,
+    "exported_invoices": 1
+  }
+}

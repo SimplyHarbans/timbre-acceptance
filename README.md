@@ -21,6 +21,26 @@ The [planner](src/batches.py) counts unresolved prerequisites. Finishing one bat
 
 For V jobs and E dependencies, the algorithm uses O(V + E) space and O(E + V log V) time including sorting. Its iterative traversal also works on long chains.
 
+## What can still run after a failure?
+
+The [evaluator](src/evaluate.py) validates the whole graph before invoking a single check. It executes each layer in deterministic order. If a rule raises `ValueError`, its descendants are skipped and report the original failed checks. Unrelated branches continue. Unexpected programming errors propagate.
+
+Try this with the [Timbre](https://github.com/SimplyHarbans/timbre-studio) rehearsal studio. Another group takes a quoted room. Does the new price have its own approval? If the response disappears, can the desk recover exactly one booking and reconcile one invoice?
+
+```sh
+python3 -B check_pilot.py sample-pilot.json
+```
+
+The sample is a synthetic default run with short replacement IDs. The [checker](check_pilot.py) examines six rules in three layers. Approval, reported metrics and request routing run first. Booking depends on approval. Recovery and billing then independently check the booking. Remove the single invoice from the array and recovery can still pass. Change the second approval amount to 33000 and both downstream checks report `consent` as their root blocker.
+
+With both projects cloned side by side and Python 3.11+ available, run from this directory to check a fresh pilot.
+
+```sh
+python3 -B ../timbre-studio/pilot.py | python3 -B check_pilot.py -
+```
+
+For a saved export run `python3 -B check_pilot.py ../report.json`. Exit 0 means all six checks passed, 1 means a check failed and 2 means the input couldn't be read or validated. This checks the default fixture's reported events, terms and totals only. Custom scenarios need their own expectations. The checker cannot independently verify a database or payment.
+
 ## Which pair arrived first?
 
 ```python
