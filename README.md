@@ -1,4 +1,32 @@
-# Python algorithms · from pair lookup to dependency planning
+# Timbre Acceptance
+
+A four-piece band approved a replacement room at NOK 540. The calendar saved the booking and the studio desk stopped before the reply arrived. Can a coordinator trust the invoice, and how much of the original shift can an independent reviewer verify?
+
+[Studio desk](https://github.com/SimplyHarbans/timbre-studio) · [Invoice review](https://github.com/SimplyHarbans/timbre-invoice-review) · [Interactive portfolio](https://simplyharbans.github.io/#timbre)
+
+## Choose the evidence you have
+
+| Evidence | Run with Python 3.10+ | A pass establishes |
+| --- | --- | --- |
+| A complete default shift | `python3 -B check_pilot.py sample-pilot.json` | Six checks agree on consent, booking, recovery, billing, routing and metrics. |
+| One recovered booking | `python3 -B check_recovered.py sample-recovered.json` | The Cedar booking meets the expected terms, the report identifies one registered invoice, and their references and amounts agree. |
+
+Both commands read a path or standard input with `-`. Exit 0 indicates a pass within the selected scope. Exit 1 means a check failed or registration is still outstanding. Exit 2 indicates an invalid or unreadable input. The standard library is sufficient. Use synthetic data.
+
+## Check a recovered confirmation
+
+The [example](sample-recovered.json) comes from a [local restart drill](https://github.com/SimplyHarbans/timbre-studio/tree/a7f64f03f9e9138d6ba22830f7dc3e7fda74dd4f). Register the invoice on the restarted coordinator desk, choose **Save recovered handoff**, then compare two independent views of the same file. With the sibling repository alongside this one, the second command uses Node 24.
+
+```sh
+python3 -B check_recovered.py recovered-booking.json
+node ../timbre-invoice-review/reconcile.ts recovered-booking.json
+```
+
+The [Python check](check_recovered.py) knows the expected customer, room, time, request, price and invoice reference for this exercise. The [TypeScript checker](https://github.com/SimplyHarbans/timbre-invoice-review/blob/main/reconcile.ts) joins the available records without assuming Cedar or a specific price. In a copy, change **both** amounts to 33,000 øre. The rows still agree, yet the Python check catches the price of the original, unavailable room.
+
+A proposed invoice leaves the booking check intact and blocks the agreement check. A conflicting or unavailable register also requires review. The recovered file carries no shift events. The result explicitly marks the whole shift as `not_assessed`. A recovered confirmation cannot establish the original approval, the interruption sequence, the fate of other enquiries or a payment. Both tools inspect supplied evidence. Neither calls the studio service.
+
+## How the checks run
 
 A stream can stop as soon as it finds a matching pair. A deployment planner has to check the entire graph before handing anyone a plan. These two small examples explore what information each algorithm needs to retain.
 
@@ -57,6 +85,8 @@ The [streaming search](src/TwoSum.py) uses a dictionary for an expected O(n) sca
 python3 -m unittest -v
 ```
 
-The [test suite](test_algorithms.py) includes an exhaustive 42,966-case pair comparison, a generator that fails if over-read, input permutations, cycles and a 2,000-job chain. It uses only the standard library.
+The [algorithm suite](test_algorithms.py) includes an exhaustive 42,966-case pair comparison, a generator that fails if over-read, input permutations, cycles and a 2,000-job chain. It uses only the standard library.
 
-Compare [Java](https://github.com/SimplyHarbans/DataStructures_DesignPatterns_Java) and [JavaScript](https://github.com/SimplyHarbans/DataStructures_DesignPatterns_JS).
+The [shift tests](test_pilot.py) and [recovered handoff tests](test_recovered.py) cover wrong recipients, one-øre changes, conflicting claims, duplicate records, missing data and separation of the two evidence scopes.
+
+Compare [Java](https://github.com/SimplyHarbans/room-conflict-checker) and [JavaScript](https://github.com/SimplyHarbans/room-availability-cache).
