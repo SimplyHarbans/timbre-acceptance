@@ -1,0 +1,171 @@
+{
+  "schema": "timbre.case.v1",
+  "revision": 9,
+  "state": {
+    "stage": "closed",
+    "history": [
+      {
+        "at": "2026-12-11T08:00:00.000Z",
+        "label": "Manual intake · staff confirmed 4 at 10:00 · step-free required"
+      },
+      {
+        "at": "2026-12-11T08:00:00.000Z",
+        "label": "Offered Birch at 10:00 · NOK 330.00"
+      },
+      {
+        "at": "2026-12-11T08:01:00.000Z",
+        "label": "Simulated customer accepted Birch at 10:00 · NOK 330.00"
+      },
+      {
+        "at": "2026-12-11T08:02:00.000Z",
+        "label": "Another group took Birch. Previous approval expired."
+      },
+      {
+        "at": "2026-12-11T08:02:00.000Z",
+        "label": "Offered Cedar at 10:00 · NOK 540.00"
+      },
+      {
+        "at": "2026-12-11T08:03:00.000Z",
+        "label": "Simulated customer accepted Cedar at 10:00 · NOK 540.00"
+      },
+      {
+        "at": "2026-12-11T08:04:00.000Z",
+        "label": "B-1A2B3C4D reserved · Cedar at 10:00 · NOK 540.00"
+      },
+      {
+        "at": "2026-12-11T08:04:00.000Z",
+        "label": "Simulated interruption after calendar commit."
+      },
+      {
+        "at": "2026-12-11T08:05:00.000Z",
+        "label": "Recovered the original confirmation · B-1A2B3C4D"
+      },
+      {
+        "at": "2026-12-11T08:06:00.000Z",
+        "label": "I-1A2B3C4D · register NOK 330.00 · invoice NOK 330.00"
+      },
+      {
+        "at": "2026-12-11T08:06:00.000Z",
+        "label": "Held for review. Amounts differ from the approved quote."
+      },
+      {
+        "at": "2026-12-11T08:07:00.000Z",
+        "label": "Staff reconciled I-1A2B3C4D against Cedar at 10:00 · NOK 540.00"
+      },
+      {
+        "at": "2026-12-11T08:08:00.000Z",
+        "label": "Staff signed off I-1A2B3C4D · Cedar at 10:00 · NOK 540.00"
+      }
+    ],
+    "id": "1A2B3C4D",
+    "intake": {
+      "schema": "timbre.intake.v1",
+      "people": 4,
+      "stepFree": true,
+      "start": "10:00",
+      "source": "manual"
+    },
+    "quote": {
+      "room": "Cedar",
+      "start": "10:00",
+      "ore": 54000,
+      "version": 2
+    },
+    "approved": {
+      "room": "Cedar",
+      "start": "10:00",
+      "ore": 54000,
+      "version": 2
+    },
+    "conflict": true,
+    "booking": {
+      "id": "B-1A2B3C4D",
+      "room": "Cedar",
+      "start": "10:00",
+      "ore": 54000
+    },
+    "invoice": {
+      "id": "I-1A2B3C4D",
+      "recordedOre": 54000,
+      "ore": 54000
+    }
+  },
+  "journal": [
+    {
+      "at": "2026-12-11T08:00:00.000Z",
+      "action": {
+        "type": "intake",
+        "intake": {
+          "schema": "timbre.intake.v1",
+          "people": 4,
+          "stepFree": true,
+          "start": "10:00",
+          "source": "manual"
+        }
+      }
+    },
+    {
+      "at": "2026-12-11T08:01:00.000Z",
+      "action": {
+        "type": "approve",
+        "version": 1
+      }
+    },
+    {
+      "at": "2026-12-11T08:02:00.000Z",
+      "action": {
+        "type": "conflict"
+      }
+    },
+    {
+      "at": "2026-12-11T08:03:00.000Z",
+      "action": {
+        "type": "approve",
+        "version": 2
+      }
+    },
+    {
+      "at": "2026-12-11T08:04:00.000Z",
+      "action": {
+        "type": "book",
+        "version": 2,
+        "lost": true
+      }
+    },
+    {
+      "at": "2026-12-11T08:05:00.000Z",
+      "action": {
+        "type": "recover"
+      }
+    },
+    {
+      "at": "2026-12-11T08:06:00.000Z",
+      "action": {
+        "type": "invoice",
+        "mode": "stale"
+      }
+    },
+    {
+      "at": "2026-12-11T08:07:00.000Z",
+      "action": {
+        "type": "correct"
+      }
+    },
+    {
+      "at": "2026-12-11T08:08:00.000Z",
+      "action": {
+        "type": "close"
+      }
+    }
+  ],
+  "handoff": {
+    "schema": "timbre.handoff.v1",
+    "bookingId": "B-1A2B3C4D",
+    "room": "Cedar",
+    "start": "10:00",
+    "approvedOre": 54000,
+    "recordedOre": 54000,
+    "invoiceOre": 54000,
+    "invoiceId": "I-1A2B3C4D"
+  }
+}

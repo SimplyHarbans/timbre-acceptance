@@ -4,6 +4,10 @@ A four-piece band approved a replacement room at NOK 540. The calendar saved the
 
 [Studio desk](https://github.com/SimplyHarbans/timbre-studio) · [Invoice review](https://github.com/SimplyHarbans/timbre-invoice-review) · [Interactive portfolio](https://simplyharbans.github.io/#timbre)
 
+## Verify a case from the rehearsal desk
+
+Open [Timbre](https://simplyharbans.github.io/desk/), resolve a booking and choose **Download case JSON** after sign-off. The [standalone case reviewer](case-review/) reconstructs the expected price from the request and approvals. It holds a file even when two billing records agree on the wrong amount. The older batch and recovery formats below have separate checks.
+
 ## Choose the evidence you have
 
 | Evidence | Run with Python 3.10+ | A pass establishes |

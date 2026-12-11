@@ -1,0 +1,126 @@
+{
+  "schema": "timbre.case.v1",
+  "revision": 5,
+  "state": {
+    "stage": "closed",
+    "history": [
+      {
+        "at": "2026-12-11T08:00:00.000Z",
+        "label": "Manual intake · staff confirmed 6 at 13:00 · step-free required"
+      },
+      {
+        "at": "2026-12-11T08:00:00.000Z",
+        "label": "Offered Cedar at 13:00 · NOK 540.00"
+      },
+      {
+        "at": "2026-12-11T08:01:00.000Z",
+        "label": "Simulated customer accepted Cedar at 13:00 · NOK 540.00"
+      },
+      {
+        "at": "2026-12-11T08:02:00.000Z",
+        "label": "B-5E6F7A8B reserved · Cedar at 13:00 · NOK 540.00"
+      },
+      {
+        "at": "2026-12-11T08:02:00.000Z",
+        "label": "Confirmation received."
+      },
+      {
+        "at": "2026-12-11T08:03:00.000Z",
+        "label": "I-5E6F7A8B · register NOK 540.00 · invoice NOK 540.00"
+      },
+      {
+        "at": "2026-12-11T08:03:00.000Z",
+        "label": "Register and invoice match the approved quote."
+      },
+      {
+        "at": "2026-12-11T08:04:00.000Z",
+        "label": "Staff signed off I-5E6F7A8B · Cedar at 13:00 · NOK 540.00"
+      }
+    ],
+    "id": "5E6F7A8B",
+    "intake": {
+      "schema": "timbre.intake.v1",
+      "people": 6,
+      "stepFree": true,
+      "start": "13:00",
+      "source": "manual"
+    },
+    "quote": {
+      "room": "Cedar",
+      "start": "13:00",
+      "ore": 54000,
+      "version": 1
+    },
+    "approved": {
+      "room": "Cedar",
+      "start": "13:00",
+      "ore": 54000,
+      "version": 1
+    },
+    "conflict": false,
+    "booking": {
+      "id": "B-5E6F7A8B",
+      "room": "Cedar",
+      "start": "13:00",
+      "ore": 54000
+    },
+    "invoice": {
+      "id": "I-5E6F7A8B",
+      "recordedOre": 54000,
+      "ore": 54000
+    }
+  },
+  "journal": [
+    {
+      "at": "2026-12-11T08:00:00.000Z",
+      "action": {
+        "type": "intake",
+        "intake": {
+          "schema": "timbre.intake.v1",
+          "people": 6,
+          "stepFree": true,
+          "start": "13:00",
+          "source": "manual"
+        }
+      }
+    },
+    {
+      "at": "2026-12-11T08:01:00.000Z",
+      "action": {
+        "type": "approve",
+        "version": 1
+      }
+    },
+    {
+      "at": "2026-12-11T08:02:00.000Z",
+      "action": {
+        "type": "book",
+        "version": 1,
+        "lost": false
+      }
+    },
+    {
+      "at": "2026-12-11T08:03:00.000Z",
+      "action": {
+        "type": "invoice",
+        "mode": "exact"
+      }
+    },
+    {
+      "at": "2026-12-11T08:04:00.000Z",
+      "action": {
+        "type": "close"
+      }
+    }
+  ],
+  "handoff": {
+    "schema": "timbre.handoff.v1",
+    "bookingId": "B-5E6F7A8B",
+    "room": "Cedar",
+    "start": "13:00",
+    "approvedOre": 54000,
+    "recordedOre": 54000,
+    "invoiceOre": 54000,
+    "invoiceId": "I-5E6F7A8B"
+  }
+}
