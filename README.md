@@ -1,10 +1,22 @@
 # Timbre Acceptance
 
+[Run Studio](https://simplyharbans.github.io/workspace/#/demo) · [Architecture](https://simplyharbans.github.io/timbre/) · [All components](https://simplyharbans.github.io/#projects) · [Port Call](https://simplyharbans.github.io/port-call/) · [Engineering blog](https://simplyharbans.github.io/blog/)
+
+**Acceptance · Python**
+
+## Check a fresh export independently
+
+Download **Export case** after completing the guided booking. Run `python3 -B workspace-review/check_workspace.py case.json` with the downloaded path. Repeat with the three billing amounts changed to 33000 on the Cedar case. Expect PASS followed by HOLD.
+
+The [browser test](https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/workspace/evidence/guided-browser.cjs) produces the full workspace case. Use [workspace-review](workspace-review/) for that format. The signed-off desk and pilot examples below use different formats.
+
+---
+
 A four-piece band approved a replacement room at NOK 540. The calendar saved the booking and the studio desk stopped before the reply arrived. Can a coordinator trust the invoice, and how much of the original shift can an independent reviewer verify?
 
 [Studio desk](https://github.com/SimplyHarbans/timbre-studio) · [Invoice review](https://github.com/SimplyHarbans/timbre-invoice-review) · [Interactive portfolio](https://simplyharbans.github.io/#timbre)
 
-## Verify a case from the rehearsal desk
+## Verify a case from the original desk
 
 Open [Timbre](https://simplyharbans.github.io/desk/), resolve a booking and choose **Download case JSON** after sign-off. The [standalone case reviewer](case-review/) reconstructs the expected price from the request and approvals. It holds a file even when two billing records agree on the wrong amount. The older batch and recovery formats below have separate checks.
 
