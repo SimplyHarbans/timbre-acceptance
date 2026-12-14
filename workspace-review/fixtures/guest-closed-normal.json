@@ -1,0 +1,129 @@
+{
+  "id": "3fc20a03-efb6-4a20-ad4f-d72cc4812641",
+  "revision": 6,
+  "status": "CLOSED",
+  "title": "Morning trio",
+  "musician": "The Pines",
+  "message": "Three musicians at 09:30 for 90 minutes. Stairs are fine.",
+  "date": "2026-12-17",
+  "start": "09:30",
+  "durationMinutes": 90,
+  "people": 3,
+  "stepFree": false,
+  "source": "manual",
+  "createdAt": "2026-12-14T04:55:09.887Z",
+  "updatedAt": "2026-12-14T04:55:09.888Z",
+  "quote": {
+    "id": "5e8d8ce1-88c5-4d1d-993c-30bfda438dea",
+    "roomId": "alder",
+    "roomName": "Alder",
+    "amountOre": 18000,
+    "date": "2026-12-17",
+    "start": "09:30",
+    "durationMinutes": 90,
+    "createdAt": "2026-12-14T04:55:09.887Z"
+  },
+  "approval": {
+    "quoteId": "5e8d8ce1-88c5-4d1d-993c-30bfda438dea",
+    "recordedBy": "Guest coordinator",
+    "acceptedBy": "The Pines",
+    "at": "2026-12-14T04:55:09.887Z"
+  },
+  "booking": {
+    "id": "B-7C0F2B15",
+    "operationId": "3341a246-7a71-4dad-9825-78e9d3ee04d1",
+    "quoteId": "5e8d8ce1-88c5-4d1d-993c-30bfda438dea",
+    "roomId": "alder",
+    "roomName": "Alder",
+    "date": "2026-12-17",
+    "start": "09:30",
+    "durationMinutes": 90,
+    "amountOre": 18000,
+    "at": "2026-12-14T04:55:09.887Z"
+  },
+  "billing": {
+    "registerOre": 18000,
+    "invoiceOre": 18000,
+    "approvedOre": 18000,
+    "invoiceId": "I-7C0F2B15",
+    "deltaOre": 0,
+    "decision": "matched"
+  },
+  "events": [
+    {
+      "id": "99ca9cdb-65b5-44f1-8d22-31ad2e491161",
+      "at": "2026-12-14T04:55:09.887Z",
+      "actor": "Guest coordinator",
+      "type": "request_created",
+      "detail": "Guest coordinator reviewed the rehearsal request. Intake source: manual."
+    },
+    {
+      "id": "dddbeb67-ca1f-4619-9510-67734754e348",
+      "at": "2026-12-14T04:55:09.887Z",
+      "actor": "Guest coordinator",
+      "type": "quote_created",
+      "detail": "Offered Alder for NOK 180. Earlier approval, if any, no longer applies."
+    },
+    {
+      "id": "e21859a9-7cb2-4d91-9daf-9ceb905674f0",
+      "at": "2026-12-14T04:55:09.887Z",
+      "actor": "Guest coordinator",
+      "type": "approval_recorded",
+      "detail": "The Pines accepted the current offer. Recorded by the coordinator."
+    },
+    {
+      "id": "4c65d428-9be5-4581-a011-8c3cc4c9a7c8",
+      "at": "2026-12-14T04:55:09.887Z",
+      "actor": "Guest coordinator",
+      "type": "booking_committed",
+      "detail": "Alder reserved at the approved price. Booking B-7C0F2B15."
+    },
+    {
+      "id": "ec9614e8-0ff7-48ba-9c4b-6562ea8f7327",
+      "at": "2026-12-14T04:55:09.888Z",
+      "actor": "Guest coordinator",
+      "type": "billing_matched",
+      "detail": "Both billing records match the approved booking price."
+    },
+    {
+      "id": "adf11b39-8c4c-46ad-aebd-5bd84b5d3449",
+      "at": "2026-12-14T04:55:09.888Z",
+      "actor": "Guest coordinator",
+      "type": "case_closed",
+      "detail": "Coordinator signed off the matching booking and invoice."
+    }
+  ],
+  "replayed": false,
+  "rooms": [
+    {
+      "id": "alder",
+      "name": "Alder",
+      "capacity": 3,
+      "stepFree": false,
+      "hourlyOre": 12000,
+      "amountOre": 18000,
+      "eligible": true,
+      "available": true
+    },
+    {
+      "id": "birch",
+      "name": "Birch",
+      "capacity": 6,
+      "stepFree": true,
+      "hourlyOre": 16500,
+      "amountOre": 24750,
+      "eligible": true,
+      "available": false
+    },
+    {
+      "id": "cedar",
+      "name": "Cedar",
+      "capacity": 8,
+      "stepFree": true,
+      "hourlyOre": 27000,
+      "amountOre": 40500,
+      "eligible": true,
+      "available": false
+    }
+  ]
+}

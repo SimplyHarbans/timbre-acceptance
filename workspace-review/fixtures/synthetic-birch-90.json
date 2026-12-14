@@ -1,0 +1,98 @@
+{
+  "id": "90000000-0000-4000-8000-000000000001",
+  "revision": 6,
+  "status": "CLOSED",
+  "title": "Authored ninety-minute example",
+  "musician": "Synthetic trio",
+  "message": "Three musicians request a 90-minute rehearsal at 11:30 with step-free access.",
+  "date": "2026-12-28",
+  "start": "11:30",
+  "durationMinutes": 90,
+  "people": 3,
+  "stepFree": true,
+  "source": "manual",
+  "createdAt": "2026-12-14T09:00:00Z",
+  "updatedAt": "2026-12-14T09:05:00.002Z",
+  "quote": {
+    "id": "90000000-0000-4000-8000-000000000002",
+    "roomId": "birch",
+    "roomName": "Birch",
+    "amountOre": 24750,
+    "date": "2026-12-28",
+    "start": "11:30",
+    "durationMinutes": 90,
+    "createdAt": "2026-12-14T09:01:00Z"
+  },
+  "approval": {
+    "quoteId": "90000000-0000-4000-8000-000000000002",
+    "recordedBy": "fixture-coordinator",
+    "acceptedBy": "Fictional musician",
+    "at": "2026-12-14T09:02:00Z"
+  },
+  "booking": {
+    "id": "B-90000001",
+    "operationId": "90000000-0000-4000-8000-000000000003",
+    "quoteId": "90000000-0000-4000-8000-000000000002",
+    "roomId": "birch",
+    "roomName": "Birch",
+    "date": "2026-12-28",
+    "start": "11:30",
+    "durationMinutes": 90,
+    "amountOre": 24750,
+    "at": "2026-12-14T09:03:00Z"
+  },
+  "billing": {
+    "invoiceId": "I-90000001",
+    "registerOre": 24750,
+    "invoiceOre": 24750,
+    "approvedOre": 24750,
+    "deltaOre": 0,
+    "decision": "matched"
+  },
+  "events": [
+    {
+      "id": "90000000-0000-4000-8000-000000000010",
+      "at": "2026-12-14T09:00:00.001Z",
+      "actor": "fixture-coordinator",
+      "type": "request_created",
+      "detail": "Authored fixture: coordinator reviewed the fictional request."
+    },
+    {
+      "id": "90000000-0000-4000-8000-000000000011",
+      "at": "2026-12-14T09:01:00.001Z",
+      "actor": "fixture-coordinator",
+      "type": "quote_created",
+      "detail": "Authored fixture: Birch offered for NOK 247.50."
+    },
+    {
+      "id": "90000000-0000-4000-8000-000000000012",
+      "at": "2026-12-14T09:02:00.001Z",
+      "actor": "fixture-coordinator",
+      "type": "approval_recorded",
+      "detail": "Authored fixture: musician approval recorded."
+    },
+    {
+      "id": "90000000-0000-4000-8000-000000000013",
+      "at": "2026-12-14T09:03:00.001Z",
+      "actor": "fixture-coordinator",
+      "type": "booking_committed",
+      "detail": "Authored fixture: one Birch reservation committed."
+    },
+    {
+      "id": "90000000-0000-4000-8000-000000000014",
+      "at": "2026-12-14T09:04:00.001Z",
+      "actor": "fixture-coordinator",
+      "type": "billing_matched",
+      "detail": "Authored fixture: both records match NOK 247.50."
+    },
+    {
+      "id": "90000000-0000-4000-8000-000000000015",
+      "at": "2026-12-14T09:05:00.001Z",
+      "actor": "fixture-coordinator",
+      "type": "case_closed",
+      "detail": "Authored fixture: coordinator closed the case."
+    }
+  ],
+  "rooms": [],
+  "replayed": false
+}

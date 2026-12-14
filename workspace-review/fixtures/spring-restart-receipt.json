@@ -1,0 +1,86 @@
+{
+  "schema": "timbre.restart-proof.v1",
+  "startedAt": "2026-12-14T04:42:55.253491+00:00",
+  "jarSha256": "5bbf03b855c4403cd2633f85662726755706917aed01045ac081c68d287a8a54",
+  "checks": [
+    {
+      "name": "Real form login, CSRF token and anonymous API denial",
+      "passed": true
+    },
+    {
+      "name": "Authenticated workspace delivers JavaScript modules with executable MIME types",
+      "passed": true
+    },
+    {
+      "name": "Server-priced approval and committed booking despite interrupted reply",
+      "passed": true
+    },
+    {
+      "name": "Second authenticated account cannot read, export or recover another account booking",
+      "passed": true
+    },
+    {
+      "name": "SIGKILL and fresh process preserve booking, revision and audit history",
+      "passed": true
+    },
+    {
+      "name": "Retry after restart with same operation and stale revision returns one original booking",
+      "passed": true
+    },
+    {
+      "name": "Two wrong matching amounts remain on hold; correction, close and export use approved price",
+      "passed": true
+    }
+  ],
+  "sourceTreeSha256": "3f3f4ae935c7d3236d2e56779b830dc5c3ab1eb927dafecdfe72b445cd8414a4",
+  "sources": {
+    "checks/restart-proof.py": "1c115236d803b3af6e7c9630135522e3ec6caebaba27e671160c0d22391033ec",
+    "pom.xml": "dfc24d216b1a477a01454e6d5f2493be672d85c27407aa4281b38a46fdcc7941",
+    "src/main/java/studio/timbre/DraftService.java": "d762a3162ed6e2c16bd2b88b69b4c1e11bbf8ddfbf8a729074f2c26d2db8842d",
+    "src/main/java/studio/timbre/IntakeApplication.java": "ab3d98b8a8ca89036e97b91f22dd5e9bd0130c4c18ef301895f4cb525e20da77",
+    "src/main/java/studio/timbre/IntakeController.java": "f7893e01bd34c62650606f4a08e66e4e4f136326ba531aeaf43d790a80831298",
+    "src/main/java/studio/timbre/Interpretation.java": "1faeb52526fd06fd03ba4f563364e2cf122ef3e0a6813ec0e3661e9bb401dd8e",
+    "src/main/java/studio/timbre/SignIn.java": "1ced995b7017a63f04e3a87cfb2c9ab002f32781e87f51eaf4baf5fa1c36d722",
+    "src/main/java/studio/timbre/WorkspaceAdvice.java": "896e5c9ed90018d53e08e9fad7773d0bf3f29942501bf128d5b121656f02034b",
+    "src/main/java/studio/timbre/WorkspaceCase.java": "28cfd8d8b1901b4d6a834deecf7ef3b29f13993e8814836898b7da4c29dd5ec2",
+    "src/main/java/studio/timbre/WorkspaceController.java": "59846044d5059b15e1e27a90934b26991d30589a959666836f482e1da41ca928",
+    "src/main/java/studio/timbre/WorkspaceError.java": "8f02ef4d2bc1cd808070731868972f4081495c3f408e6872979964e66f666b5d",
+    "src/main/java/studio/timbre/WorkspaceService.java": "6b1a08b958d13bbaa80dd44b0f465ebe1623411fe2030fc0d4ede9daee05b65d",
+    "src/main/resources/application.properties": "05efbd8fdce6e7ed2da43fa5f85b6bd4a5bd07a4016887423a1cfe7a89fc1c2c",
+    "src/main/resources/schema.sql": "3f0c803e6b028bb884ef4e140f6efa9d3dd8d9fdef8229caf2f8e6fc312ec3fd",
+    "src/main/resources/static/desk/app.mjs": "66c4ff431322c602299b4fb1d0556ee61d9ba8948026b77826a65acf6ab201cd",
+    "src/main/resources/static/desk/desk.css": "4335ac42ca96854a1f03dad519125949f41cf2249c6c5ef30de95ec13e93acfd",
+    "src/main/resources/static/desk/domain.mjs": "5397008cf780a4138d38ffe7551df90bd8cdeced4b5f138517cf91cdc263a912",
+    "src/main/resources/static/desk/index.html": "75bae1f45f2a5dbce2d7d951cb090fe281b80325e7af8cc744ea562185e73386",
+    "src/main/resources/static/desk/inference.mjs": "64af328a7f79b97544a947195b893f6b14b07c3c1c25675e351c35010315f5b2",
+    "src/main/resources/static/desk/mark.svg": "d40c5cebd452719dae559853201fc37638977e41a331f316ffa26c49b7c661ca",
+    "src/main/resources/static/desk/shift.mjs": "e461ce34d5f1b4fb64ab2c717944305f33df375190772dac164ba506db284491",
+    "src/main/resources/static/index.html": "807bdbe20e92f9cabd70a00faa267a00219beb05e30ae6b643282172f0175e66",
+    "src/main/resources/static/intake.js": "521d874d6d4a7a676bdc517ce26e1e30e9bc0f9bfd6122b1d4e504757441209d",
+    "src/main/resources/static/screen.css": "78ab5791a0cb0e2f0ac99aa83df7e9a7a5463f208c8de37bdb214b742290708e",
+    "src/main/resources/static/workspace/README.md": "7beb6d7968090b61d23ff7f4cd86e7871b66b50fcf4f0d8d57532162cefbe773",
+    "src/main/resources/static/workspace/adapter-journey.test.mjs": "efa6b399c4bdce6e893c08b921823a6b3d05e234450f340d73c416edb605c750",
+    "src/main/resources/static/workspace/adapter.mjs": "0413265e54db063c7f69c7eaa313fc09ccb75a741822c445e7f245bc28322e85",
+    "src/main/resources/static/workspace/app.mjs": "16587316ac003216c79c0aef0e14b02135917a2ecd377cc93d2ea188d395b2bf",
+    "src/main/resources/static/workspace/index.html": "44e5de46ab47453ec9406e6a876e9e95584abe391c90fd6a220b23977013162f",
+    "src/main/resources/static/workspace/mark.svg": "1d22693a3d2dd1a021226111ba60653f9bf14bc3cb67d9df1da9622afd701c7b",
+    "src/main/resources/static/workspace/workspace.css": "6f9cbdbfbe01ab5e339935cb93ccb02966551466f451ab72134637dd5ba460b1",
+    "src/test/java/studio/timbre/DraftServiceTest.java": "fe05ac74b9d61cdc272ca42c274ce1de8e5b3360aa771c7129dcf7b20f7c345f",
+    "src/test/java/studio/timbre/StaffFlowTest.java": "2a99cdb793681ddd3cdfa4e865bd8bf353d3931113bb622c46967b9ce29ccf5a",
+    "src/test/java/studio/timbre/WorkspaceHttpTest.java": "48aa5dfc0a2d145568cae284c752f1b0e395bc153562dd77c31dea1aef863819",
+    "src/test/java/studio/timbre/WorkspaceServiceTest.java": "48663ef85342935f201898af15881320e71fe1c6abc336af46e560c10c30589d",
+    "src/test/resources/application.properties": "f623c868ef69e2d5dd9c7e20ddb5e6afce2dc706bf06815c0b739366dea49de8"
+  },
+  "scope": "Real local HTTP authentication, server decisions, file H2 and process restart; synthetic calendar, approval and billing.",
+  "checkoutHead": "aa6e27f80f1f806ee268de30ff4f75e64cf69965",
+  "checkoutHasChanges": true,
+  "killedProcessReturnCode": -9,
+  "bookingId": "B-B210B6A5",
+  "caseId": "98af2b39-42df-4d98-bef9-f87f473bd941",
+  "finalRevision": 7,
+  "finalEventCount": 8,
+  "exportSha256": "03c46195b39eb06b7f904c371ae5ec0e8f1b8916f6a83ec9cc4237ee5c3ebb8c",
+  "exportFile": "completed-case.json",
+  "passed": true,
+  "finishedAt": "2026-12-14T04:43:04.014722+00:00"
+}

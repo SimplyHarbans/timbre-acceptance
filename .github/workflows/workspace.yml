@@ -1,0 +1,31 @@
+name: Independent workspace review
+
+on:
+  push:
+    paths: ['workspace-review/**', '.github/workflows/workspace.yml']
+  pull_request:
+    paths: ['workspace-review/**', '.github/workflows/workspace.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Check acceptance rules and targeted mutations
+        run: python3 -B -m unittest discover -s workspace-review -p 'test_*.py' -v
+      - name: Review observed Java HTTP export
+        run: python3 -B workspace-review/check_workspace.py workspace-review/fixtures/spring-closed-case.json
+      - name: Review observed guest ninety-minute export
+        run: python3 -B workspace-review/check_workspace.py workspace-review/fixtures/guest-closed-normal.json
+      - name: Review observed guest replacement and interrupted reply
+        run: python3 -B workspace-review/check_workspace.py workspace-review/fixtures/guest-closed-interrupted.json
