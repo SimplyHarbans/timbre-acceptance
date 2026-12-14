@@ -1,12 +1,14 @@
-# Timbre Acceptance
+# Timbre acceptance · Python
 
-**Harbans Singh Grewal** · Technical Lead & Solutions Architect · [End-to-end Software Delivery Intelligence](https://simplyharbans.github.io/ai-engineering/#lifecycle) · [CV](https://simplyharbans.github.io/cv/)
+## Can an invoice pass every comparison and still be wrong?
 
-**Acceptance · Python**
+Yes. If the invoice, register and copied approval all say NOK 330, comparing them to one another proves very little. Here the reviewer owns a separate tariff. Two hours in Cedar cost NOK 540.
 
-I verify the exported business outcome outside the system that created it. Changing every billing amount together tests whether a verifier can detect a consistent but incorrect invoice.
+[Read the independent checker](workspace-review/check_workspace.py) · [Reproduce both verdicts](https://github.com/SimplyHarbans/simplyharbans.github.io/tree/main/workspace/evidence/acceptance) · [Export a fresh booking](https://simplyharbans.github.io/workspace/#/demo)
 
-[Run Studio](https://simplyharbans.github.io/workspace/#/demo) · [Spring AI traces and private launch](https://simplyharbans.github.io/studio-ai/) · [Architecture](https://simplyharbans.github.io/timbre/) · [All components](https://simplyharbans.github.io/#projects) · [Port Call](https://simplyharbans.github.io/port-call/) · [Engineering blog](https://simplyharbans.github.io/blog/)
+A pass means the supplied history is internally consistent with the reviewer’s rules. It cannot prove who gave consent or whether a payment settled.
+
+[Follow the browser export](https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/workspace/evidence/guided-browser.cjs) · [Read about independent verification](https://simplyharbans.github.io/blog/delivery/)
 
 ## Check a fresh export independently
 
@@ -110,3 +112,7 @@ The [algorithm suite](test_algorithms.py) includes an exhaustive 42,966-case pai
 The [shift tests](test_pilot.py) and [recovered handoff tests](test_recovered.py) cover wrong recipients, one-øre changes, conflicting claims, duplicate records, missing data and separation of the two evidence scopes.
 
 Compare [Java](https://github.com/SimplyHarbans/room-conflict-checker) and [JavaScript](https://github.com/SimplyHarbans/room-availability-cache).
+
+---
+
+[Harbans Singh Grewal](https://github.com/SimplyHarbans) · [Software Delivery Intelligence](https://simplyharbans.github.io/ai-engineering/#walkthrough) · [Studio architecture](https://simplyharbans.github.io/timbre/) · [All components](https://simplyharbans.github.io/#projects) · [Engineering blog](https://simplyharbans.github.io/blog/) · [CV](https://simplyharbans.github.io/cv/)
