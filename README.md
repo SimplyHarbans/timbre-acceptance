@@ -14,7 +14,13 @@ A pass means the supplied history is internally consistent with the reviewer’s
 
 ## Check a fresh export independently
 
-Download **Export case** after completing the guided booking. Run `python3 -B workspace-review/check_workspace.py case.json` with the downloaded path. Repeat with the three billing amounts changed to 33000 on the Cedar case. Expect PASS followed by HOLD.
+Use Python 3.11+ from the repository root. Complete the [guided booking](https://simplyharbans.github.io/workspace/#/demo), sign off and choose **Export case**. Use the file path in place of the [interrupted guest booking](workspace-review/fixtures/guest-closed-interrupted.json) below, or run the example unchanged to start offline.
+
+```sh
+python3 -B workspace-review/check_workspace.py workspace-review/fixtures/guest-closed-interrupted.json
+```
+
+The closed two-hour Cedar case should return `PASS`. In a copy, set `billing.approvedOre`, `billing.registerOre` and `billing.invoiceOre` to `33000`. Run the command on the copy. Expect `HOLD` and exit code 1 even though all three fields agree. An incomplete case or an unsupported format returns `INCOMPLETE` and exit code 2.
 
 The [browser test](https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/workspace/evidence/guided-browser.cjs) produces the full workspace case. Use [workspace-review](workspace-review/) for that format. The signed-off desk and pilot examples below use different formats.
 
@@ -22,7 +28,7 @@ The [browser test](https://github.com/SimplyHarbans/simplyharbans.github.io/blob
 
 A four-piece band approved a replacement room at NOK 540. The calendar saved the booking and the studio desk stopped before the reply arrived. Can a coordinator trust the invoice, and how much of the original shift can an independent reviewer verify?
 
-[Studio desk](https://github.com/SimplyHarbans/timbre-studio) · [Invoice review](https://github.com/SimplyHarbans/timbre-invoice-review) · [Interactive portfolio](https://simplyharbans.github.io/#timbre)
+[Studio desk](https://github.com/SimplyHarbans/timbre-studio) · [Invoice review](https://github.com/SimplyHarbans/timbre-invoice-review) · [Original desk](https://simplyharbans.github.io/desk/)
 
 ## Verify a case from the original desk
 
