@@ -1,5 +1,7 @@
 # Timbre acceptance · Python
 
+[Portfolio in one minute](https://simplyharbans.github.io/#overview) · [Why an independent reviewer needs a different test](https://simplyharbans.github.io/blog/missing-wheel/)
+
 ## Can an invoice pass every comparison and still be wrong?
 
 Yes. If the invoice, register and copied approval all say NOK 330, comparing them to one another proves very little. Here the reviewer owns a separate tariff. Two hours in Cedar cost NOK 540.
