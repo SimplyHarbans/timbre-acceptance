@@ -52,7 +52,7 @@ python3 -B check_recovered.py recovered-booking.json
 node ../timbre-invoice-review/reconcile.ts recovered-booking.json
 ```
 
-The [Python check](check_recovered.py) knows the expected customer, room, time, request, price and invoice reference for this exercise. The [TypeScript checker](https://github.com/SimplyHarbans/timbre-invoice-review/blob/main/reconcile.ts) joins the available records without assuming Cedar or a specific price. In a copy, change **both** amounts to 33,000 øre. The rows still agree, yet the Python check catches the price of the original, unavailable room.
+The [Python check](check_recovered.py) knows the expected customer, room, time, request, price and invoice reference for this exercise. The [TypeScript checker](https://github.com/SimplyHarbans/timbre-invoice-review/blob/main/reconcile.ts) joins the available records without assuming Cedar or a specific price. In a copy, set **both** `amount_minor` fields to `33000` (NOK 330.00). The rows still agree, yet the Python check catches the price of the original, unavailable room.
 
 A proposed invoice leaves the booking check intact and blocks the agreement check. A conflicting or unavailable register also requires review. The recovered file carries no shift events. The result explicitly marks the whole shift as `not_assessed`. A recovered confirmation cannot establish the original approval, the interruption sequence, the fate of other enquiries or a payment. Both tools inspect supplied evidence. Neither calls the studio service.
 
@@ -117,7 +117,7 @@ python3 -m unittest -v
 
 The [algorithm suite](test_algorithms.py) includes an exhaustive 42,966-case pair comparison, a generator that fails if over-read, input permutations, cycles and a 2,000-job chain. It uses only the standard library.
 
-The [shift tests](test_pilot.py) and [recovered handoff tests](test_recovered.py) cover wrong recipients, one-øre changes, conflicting claims, duplicate records, missing data and separation of the two evidence scopes.
+The [shift tests](test_pilot.py) and [recovered handoff tests](test_recovered.py) cover wrong recipients, price changes of NOK 0.01, conflicting claims, duplicate records, missing data and separation of the two evidence scopes.
 
 Compare [Java](https://github.com/SimplyHarbans/room-conflict-checker) and [JavaScript](https://github.com/SimplyHarbans/room-availability-cache).
 

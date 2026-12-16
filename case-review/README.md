@@ -11,9 +11,9 @@ python3 -B verify_case.py /path/to/downloaded-case.json
 python3 -B -m unittest -v
 ```
 
-The checker derives room, price and required approval version from the reviewed request and the ordered events. It independently checks the final quote, approval, booking, register, invoice and handoff. It requires one booking commitment, recovery after an interrupted reply, correction of a billing exception and a final sign-off. Amounts use integer øre. The initial invoice amount in the result is an expectation derived from the selected test scenario.
+The checker derives room, price and required approval version from the reviewed request and the ordered events. It independently checks the final quote, approval, booking, register, invoice and handoff. It requires one booking commitment, recovery after an interrupted reply, correction of a billing exception and a final sign-off. The JSON stores amounts as integer hundredths of a Norwegian krone. The initial invoice amount in the result is an expectation derived from the selected test scenario.
 
-Try changing all amounts in the final records to 33000 øre in a copy of `recovered.json`. Even if the invoice agrees with the register and the approval was edited too, the Cedar tariff still requires 54000 øre. The third test automates this check.
+Try changing all amounts in the final records to `33000` (NOK 330.00) in a copy of `recovered.json`. Even if the invoice agrees with the register and the approval was edited too, the Cedar tariff still requires NOK 540.00 (`54000`). The third test automates this check.
 
 | Exit | Meaning |
 | --- | --- |

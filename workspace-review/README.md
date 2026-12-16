@@ -43,7 +43,7 @@ Output is JSON with a `reasons` list. A rejected review identifies the first iss
 | Birch | 6 | Yes | NOK 165 |
 | Cedar | 8 | Yes | NOK 270 |
 
-Supported durations are 60, 90, 120 and 180 minutes. Prices use integer øre: Birch for 90 minutes is **24,750 øre / NOK 247.50**. Starts use half-hour slots from 08:00, finishing by 23:00. The request's date, start and duration must agree with both the current quote and booking. Group size and access needs must fit the selected room.
+Supported durations are 60, 90, 120 and 180 minutes. Birch costs **NOK 247.50** for 90 minutes. The export stores that amount as `24750` in integer minor units. Starts use half-hour slots from 08:00, finishing by 23:00. The request's date, start and duration must agree with both the current quote and booking. Group size and access needs must fit the selected room.
 
 The quote, recorded approval and booking must refer to the same quote ID. Room identity, booking operation/reference, invoice reference, all price fields and final billing decision are checked. The register and invoice must each equal the catalog-derived amount. The exported `rooms` list is ignored: its prices and availability decorations are not the reviewer's authority.
 
